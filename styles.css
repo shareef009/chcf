@@ -1,0 +1,145 @@
+/* Reset & Base Styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  color: #ffffff;
+  background-color: #050504;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Full-Viewport Gradient Background */
+.hero {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.75rem, 6.5vw, 7.5rem);
+  background: linear-gradient(
+    90deg,
+    #040403 0%,
+    #0e0b05 18%,
+    #3b2b0c 46%,
+    #7f5d17 78%,
+    #a87b1e 100%
+  );
+}
+
+/* Responsive Layout Container */
+.container {
+  width: 100%;
+  max-width: 1240px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+}
+
+/* Left Typography Column */
+.content {
+  flex: 1 1 48%;
+  max-width: 530px;
+}
+
+.content h1 {
+  font-size: clamp(3.75rem, 7vw, 5.85rem);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  margin-bottom: clamp(1.5rem, 2.8vw, 2.2rem);
+  color: #ffffff;
+}
+
+.content p {
+  font-size: clamp(0.9rem, 1.05vw, 1.02rem);
+  font-weight: 400;
+  line-height: 1.42;
+  letter-spacing: -0.015em;
+  max-width: 34ch;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+/* Right Organic Blob Image Column */
+.visual {
+  flex: 1 1 52%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.blob-frame {
+  width: min(44vw, 530px);
+  aspect-ratio: 1.04 / 1;
+  border-radius: 56% 44% 48% 52% / 44% 52% 48% 56%;
+  overflow: hidden;
+  background-color: #1c160c;
+  box-shadow: 0 22px 58px rgba(0, 0, 0, 0.36);
+}
+
+.blob-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+/* Mobile & Tablet Responsive Breakpoint */
+@media (max-width: 860px) {
+  .hero {
+    align-items: flex-start;
+    padding: 2.25rem 1.35rem 2.75rem;
+    background: linear-gradient(
+      115deg,
+      #040403 0%,
+      #140f07 26%,
+      #5c4312 62%,
+      #9e731c 92%,
+      #b08120 100%
+    );
+  }
+
+  .container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2.4rem;
+  }
+
+  .content {
+    max-width: 100%;
+  }
+
+  .content h1 {
+    font-size: clamp(3.9rem, 18.5vw, 5.4rem);
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+    margin-bottom: 1.35rem;
+  }
+
+  .content p {
+    font-size: clamp(0.98rem, 3.8vw, 1.12rem);
+    line-height: 1.38;
+    max-width: 31ch;
+  }
+
+  .visual {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .blob-frame {
+    width: min(88vw, 415px);
+    aspect-ratio: 1.05 / 1;
+    border-radius: 54% 46% 46% 54% / 44% 52% 48% 56%;
+  }
+}
